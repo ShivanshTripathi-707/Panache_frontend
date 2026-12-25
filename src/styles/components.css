@@ -1,0 +1,90 @@
+/* Reusable pieces: buttons, cards, form fields, alerts, tabs, tags, toast */
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+  padding: 0.7rem 1.4rem; border-radius: 10px;
+  background: var(--pink); color: #12040a; font: 600 1rem var(--font-body);
+  transition: transform 0.15s, filter 0.15s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn--alt { background: var(--cyan); color: #03141a; }
+.btn--ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.btn--sm { padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+
+.btn-mini {
+  border: 0; cursor: pointer; margin: 0.4rem 0.4rem 0 0; padding: 0.35rem 0.8rem; border-radius: 8px;
+  background: var(--surface-2); color: var(--text); font: 500 0.85rem var(--font-body);
+}
+.btn-mini--danger { background: #5a1e33; color: #ffb3c9; }
+.btn-mini:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- Cards ---- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; }
+.card h3 { margin: 0.5rem 0 0.2rem; }
+.card p { color: var(--muted); overflow-wrap: anywhere; }
+.card--wide { width: 100%; max-width: 46rem; margin: 1rem 0; }
+.card--removed { opacity: 0.55; }
+
+/* ---- Forms ---- */
+.form { display: grid; gap: 0.8rem; width: min(100%, 26rem); }
+.form--wide { width: 100%; max-width: 46rem; margin: 1rem 0; }
+
+.field { display: grid; gap: 0.25rem; font-size: 0.9rem; color: var(--muted); }
+.field__hint { color: var(--muted); font-size: 0.8rem; }
+
+.input, .select, .textarea {
+  width: 100%; padding: 0.62rem 0.8rem; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit;
+}
+.input:focus, .select:focus, .textarea:focus { outline: 2px solid var(--cyan); }
+.input:invalid:not(:placeholder-shown) { border-color: var(--danger); }
+.textarea { min-height: 7rem; resize: vertical; }
+
+.check { display: flex; align-items: center; gap: 0.5rem; color: var(--text); }
+.check input { width: auto; }
+.segmented { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; }
+.segmented .check { padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; }
+.segmented .check.is-on { border-color: var(--cyan); background: var(--surface-2); }
+.trap { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }   /* spam trap, invisible to people */
+
+/* ---- Alerts ---- */
+.alert {
+  display: grid; gap: 0.15rem; padding: 0.7rem 0.9rem; border-radius: 10px; font-size: 0.92rem;
+  background: #3a1220; border: 1px solid #7a2a45; color: #ffc2d4;
+}
+.alert span { color: #ff9ab9; font-size: 0.85rem; }
+.alert--warn { background: #3a2a0a; border-color: #7a5a1a; color: #ffd98a; }
+.alert--warn span { color: #e9c06a; }
+.alert--ok { background: #10301c; border-color: #2a6a42; color: #b8f2cd; }
+.alert--ok span { color: #8fd8ac; }
+
+/* ---- Tabs ---- */
+.tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
+.tab {
+  border: 1px solid var(--line); background: none; color: var(--muted); cursor: pointer;
+  padding: 0.4rem 0.9rem; border-radius: 999px; font: inherit;
+}
+.tab.is-active { background: var(--violet); border-color: var(--violet); color: #0b0820; }
+
+/* ---- Small things ---- */
+.tag { display: inline-block; font-size: 0.75rem; padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--surface-2); color: var(--cyan); }
+.tag--bad { color: var(--danger); }
+
+.toast {
+  position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%); z-index: 50;
+  max-width: 92vw; padding: 0.7rem 1.3rem; text-align: center;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+}
+.toast--error { background: #3a1220; border-color: #7a2a45; color: #ffc2d4; }
+
+.meter { height: 0.6rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; display: flex; }
+.meter__filled { background: var(--lime); }
+.meter__staged { background: var(--amber); }
+
+@media (max-width: 640px) {
+  .tabs { flex-wrap: nowrap; overflow-x: auto; }
+  .tab { flex: none; }
+  .btn-mini, .btn--sm { padding: 0.5rem 0.9rem; }
+}
