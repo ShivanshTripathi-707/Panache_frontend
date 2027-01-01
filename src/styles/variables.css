@@ -1,0 +1,20 @@
+/* Colours, spacing and fonts. Change a value here and the whole site follows. */
+:root {
+  --bg: #0a0b10;
+  --surface: #12141c;
+  --surface-2: #1a1d28;
+  --line: #272b3a;
+  --text: #eceef5;
+  --muted: #8d93a8;
+
+  --pink: #ff5c93;
+  --cyan: #3dd6f5;
+  --lime: #b6f04a;
+  --violet: #8b7bff;
+  --amber: #ffb84d;
+  --danger: #ff7a9c;
+
+  --radius: 14px;
+  --font-body: Outfit, system-ui, sans-serif;
+  --font-display: Fraunces, Georgia, serif;
+}
