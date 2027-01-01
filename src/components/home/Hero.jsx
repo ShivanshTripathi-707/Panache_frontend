@@ -1,4 +1,4 @@
-import vguLogo from '../../assets/vgu_logo.jpeg';
+import vguLogo from '../../assets/vgu_logo.png';
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
