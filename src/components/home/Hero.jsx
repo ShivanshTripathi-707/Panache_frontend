@@ -1,4 +1,4 @@
-// src/components/home/Hero.jsx
+import vguLogo from '../../assets/vgu_logo.jpeg';
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
@@ -239,6 +239,12 @@ export default function Hero({ onLaunched }) {
         className="hero-after-layer"
         style={{ backgroundImage: `url(${img1})` }}
       >
+        <img
+          src={vguLogo}
+          alt="VGU Logo"
+          className="after-logo"
+        />
+
         <motion.div
           className="after-content"
           initial={{ opacity: 0, y: 36, scale: 0.96 }}
@@ -249,10 +255,6 @@ export default function Hero({ onLaunched }) {
           }
           transition={{ duration: 1.0, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="after-pill">
-            <Sparkles size={16} />
-            Season 17 Unleashed
-          </span>
           <h1 className="after-heading">
             <span className="after-welcome">Welcome to</span>
             <span className="after-brand">Panache S17</span>
