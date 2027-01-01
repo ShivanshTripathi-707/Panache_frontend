@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div ref={root}>
       <Hero />
-      <Marquee />
+      {/* <Marquee /> */}
       <Showcase title="Three stages" items={categories} />
       <Showcase title="Previous Panache" items={previous} />
       <Showcase title="The people behind Panache" items={crew} variant="crew" />

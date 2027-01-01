@@ -1,36 +1,365 @@
-/** Top of the Home page: login buttons first, then the animated title and countdown (GSAP). */
-import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+// src/components/home/Hero.jsx
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import Countdown from './Countdown.jsx';
+import { motion } from 'framer-motion';
+import { Flame, Sparkles, Volume2, VolumeX, Zap } from 'lucide-react';
+import img15 from '../../assets/img15.jpeg';
+import img1 from '../../assets/img1.jpeg';
+import burnAudioSrc from '../../assets/audio/burn.mp3';
+import thunderAudioSrc from '../../assets/audio/thunderstorm.mp3';
+import FireCanvas from './FireCanvas';
+import './Home.css';
 
-export default function Hero() {
-  const root = useRef();
+const STRIKE_DURATION = 0.72; // snappy centered lightning strike
+const BURN_DURATION = 5.2;    // slow bottom-right to top-left burn
 
+export default function Hero({ onLaunched }) {
+  const [phase, setPhase] = useState('locked'); // 'locked' | 'striking' | 'burning' | 'revealed'
+  const [muted, setMuted] = useState(false);
+
+  const heroRef = useRef(null);
+  const coverRef = useRef(null);
+  const fireBandRef = useRef(null);
+  const lightningRef = useRef(null);
+  const flashRef = useRef(null);
+  const impactRef = useRef(null);
+  const smokeRef = useRef(null);
+
+  const progressRef = useRef(0);
+  const strikeRef = useRef(0);
+  const thunderAudioRef = useRef(null);
+  const burnAudioRef = useRef(null);
+  const tlRef = useRef(null);
+
+  // Lock scroll & hide navbar until reveal completes
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const context = gsap.context(() => {
-      gsap.from('.hero__char', { yPercent: 110, opacity: 0, stagger: 0.06, duration: 0.8, ease: 'power3.out' });
-      gsap.from('.hero__fade', { y: 24, opacity: 0, stagger: 0.12, delay: 0.5, duration: 0.7, ease: 'power2.out' });
-    }, root);
-    return () => context.revert();
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+
+    const isRevealed = phase === 'revealed';
+    html.dataset.panacheLaunchLocked = isRevealed ? 'false' : 'true';
+    html.style.overflow = isRevealed ? prevHtmlOverflow || '' : 'hidden';
+    body.style.overflow = isRevealed ? prevBodyOverflow || '' : 'hidden';
+
+    return () => {
+      delete html.dataset.panacheLaunchLocked;
+      html.style.overflow = prevHtmlOverflow || '';
+      body.style.overflow = prevBodyOverflow || '';
+    };
+  }, [phase]);
+
+  // Cleanup timeline & both audio elements on unmount
+  useEffect(() => {
+    return () => {
+      tlRef.current?.kill();
+      [thunderAudioRef.current, burnAudioRef.current].forEach((audio) => {
+        if (!audio) return;
+        audio.pause();
+        audio.currentTime = 0;
+      });
+    };
   }, []);
 
-  return (
-    <section className="hero" ref={root}>
-      <i className="orb orb--1" /><i className="orb orb--2" /><i className="orb orb--3" />
+  const stopAudio = (audioRef, duration = 0.4) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    gsap.to(audio, {
+      volume: 0,
+      duration,
+      onComplete: () => {
+        audio.pause();
+        audio.currentTime = 0;
+      },
+    });
+  };
 
-      <div className="hero__login hero__fade">
-        <Link className="btn" to="/student/login">Student login</Link>
-        <Link className="btn btn--alt" to="/faculty/login">Faculty login</Link>
+  const playSafe = async (audio) => {
+    try {
+      await audio.play();
+    } catch {
+      // Ignore autoplay block; visual animation still runs
+    }
+  };
+
+  const handleLaunch = async () => {
+    if (phase !== 'locked') return;
+    setPhase('striking');
+
+    const thunder = new Audio(thunderAudioSrc);
+    thunder.loop = true;
+    thunder.muted = muted;
+    thunder.volume = 0.95;
+    thunderAudioRef.current = thunder;
+
+    const burn = new Audio(burnAudioSrc);
+    burn.loop = true;
+    burn.muted = muted;
+    burn.volume = 0;
+    burnAudioRef.current = burn;
+
+    await playSafe(thunder);
+
+    const state = { p: -0.18, strike: 0 };
+    progressRef.current = 0;
+    strikeRef.current = 0;
+
+    tlRef.current = gsap.timeline({
+      onComplete: () => {
+        stopAudio(burnAudioRef, 0.5);
+        strikeRef.current = 0;
+        setPhase('revealed');
+        onLaunched?.();
+      },
+    });
+
+    // 1. Fast, centered realistic lightning strike
+    tlRef.current
+      .to(flashRef.current, { opacity: 0.72, duration: 0.035, ease: 'power4.out' }, 0.02)
+      .to(flashRef.current, { opacity: 0, duration: 0.09, ease: 'power3.out' }, 0.06)
+      .fromTo(
+        lightningRef.current,
+        { opacity: 0, scaleY: 0.35 },
+        { opacity: 1, scaleY: 1, duration: 0.055, ease: 'expo.out' },
+        0.03
+      )
+      .to(flashRef.current, { opacity: 0.42, duration: 0.03, ease: 'power2.out' }, 0.14)
+      .to(flashRef.current, { opacity: 0, duration: 0.12, ease: 'power2.out' }, 0.17)
+      .to(
+        impactRef.current,
+        { opacity: 0.85, scale: 1.25, duration: 0.12, ease: 'power3.out' },
+        0.05
+      )
+      .fromTo(
+        smokeRef.current,
+        { opacity: 0, y: 18, scale: 0.95 },
+        { opacity: 0.52, y: -42, scale: 1.22, duration: 0.65, ease: 'power1.out' },
+        0.08
+      )
+      .to(
+        state,
+        {
+          strike: 0.85,
+          duration: 0.09,
+          ease: 'power3.out',
+          onUpdate: () => {
+            strikeRef.current = state.strike;
+          },
+        },
+        0.05
+      )
+      .to(lightningRef.current, { opacity: 0, duration: 0.16, ease: 'power2.out' }, 0.22)
+      .to(impactRef.current, { opacity: 0, duration: 0.35, ease: 'power2.out' }, 0.26)
+      .to(
+        state,
+        {
+          strike: 0,
+          duration: 0.38,
+          ease: 'power2.out',
+          onUpdate: () => {
+            strikeRef.current = state.strike;
+          },
+        },
+        0.25
+      )
+      .to(
+        heroRef.current,
+        {
+          keyframes: [
+            { x: -7, y: 4, duration: 0.035 },
+            { x: 8, y: -4, duration: 0.035 },
+            { x: -4, y: 2, duration: 0.035 },
+            { x: 0, y: 0, duration: 0.05 },
+          ],
+          repeat: 2,
+          ease: 'none',
+        },
+        0.05
+      )
+      // 2. Burn sweep from bottom-right to top-left + audio crossfade
+      .add(() => {
+        setPhase('burning');
+        playSafe(burn);
+        stopAudio(thunderAudioRef, 0.55);
+        gsap.to(burn, { volume: 0.92, duration: 0.55 });
+      }, STRIKE_DURATION)
+      .to(
+        state,
+        {
+          p: 1.25,
+          duration: BURN_DURATION,
+          ease: 'power1.inOut',
+          onUpdate: () => {
+            const pct = `${(state.p * 100).toFixed(2)}%`;
+            progressRef.current = gsap.utils.clamp(0, 1, (state.p + 0.18) / 1.43);
+
+            if (coverRef.current) {
+              coverRef.current.style.setProperty('--burn-pos', pct);
+            }
+            if (fireBandRef.current) {
+              fireBandRef.current.style.setProperty('--burn-pos', pct);
+            }
+          },
+        },
+        STRIKE_DURATION
+      )
+      .to(smokeRef.current, { opacity: 0, duration: 0.8 }, STRIKE_DURATION + 0.2);
+  };
+
+  const toggleMute = (e) => {
+    e.stopPropagation();
+    const next = !muted;
+    setMuted(next);
+    if (thunderAudioRef.current) thunderAudioRef.current.muted = next;
+    if (burnAudioRef.current) burnAudioRef.current.muted = next;
+  };
+
+  const isOverlayVisible = phase !== 'revealed';
+
+  return (
+    <section
+      ref={heroRef}
+      className={`burn-hero phase-${phase}`}
+      aria-label="Panache S17 Launch Hero"
+    >
+      {(phase === 'striking' || phase === 'burning') && (
+        <button
+          type="button"
+          className="audio-toggle-btn"
+          onClick={toggleMute}
+          aria-label={muted ? 'Unmute launch audio' : 'Mute launch audio'}
+        >
+          {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+        </button>
+      )}
+
+      {/* Revealed Background: darkened img1.jpeg */}
+      <div
+        className="hero-after-layer"
+        style={{ backgroundImage: `url(${img1})` }}
+      >
+        <motion.div
+          className="after-content"
+          initial={{ opacity: 0, y: 36, scale: 0.96 }}
+          animate={
+            phase === 'burning' || phase === 'revealed'
+              ? { opacity: 1, y: 0, scale: 1 }
+              : { opacity: 0, y: 36, scale: 0.96 }
+          }
+          transition={{ duration: 1.0, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className="after-pill">
+            <Sparkles size={16} />
+            Season 17 Unleashed
+          </span>
+          <h1 className="after-heading">
+            <span className="after-welcome">Welcome to</span>
+            <span className="after-brand">Panache S17</span>
+          </h1>
+          <p className="after-copy">
+            Struck by thunder. Forged in embers. Scroll down to explore the new era.
+          </p>
+        </motion.div>
       </div>
 
-      <p className="hero__eyebrow hero__fade">S17 · 23 – 25 January 2027</p>
-      <h1 className="hero__title" aria-label="Panache">
-        {'Panache'.split('').map((c, i) => <span className="hero__char" key={i}>{c}</span>)}
-      </h1>
-      <p className="hero__lead hero__fade">Three days. Three stages. One festival.</p>
-      <div className="hero__fade"><Countdown /></div>
+      {/* Burning Top Cover: img15.jpeg */}
+      {isOverlayVisible && (
+        <div
+          ref={coverRef}
+          className="hero-before-layer"
+          style={{ backgroundImage: `url(${img15})` }}
+        >
+          <div className="before-content">
+            <p className="before-kicker">Curtain Call For S16</p>
+            <h1 className="before-heading">
+              Panache S16 Ends.
+              <span>Enter S17.</span>
+            </h1>
+
+            <motion.button
+              type="button"
+              className="launch-cta"
+              onClick={handleLaunch}
+              disabled={phase !== 'locked'}
+              whileHover={phase === 'locked' ? { scale: 1.05 } : undefined}
+              whileTap={phase === 'locked' ? { scale: 0.97 } : undefined}
+            >
+              {phase === 'striking' ? <Zap size={22} /> : <Flame size={22} />}
+              <span>
+                {phase === 'locked'
+                  ? 'Click To Launch S17'
+                  : phase === 'striking'
+                    ? 'Striking...'
+                    : 'Igniting S17...'}
+              </span>
+            </motion.button>
+          </div>
+        </div>
+      )}
+
+      {/* Centered Realistic Lightning, Flash, Bottom Impact & Smoke */}
+      {isOverlayVisible && (
+        <>
+          <div ref={flashRef} className="thunder-flash" aria-hidden="true" />
+          <svg
+            ref={lightningRef}
+            className="lightning-bolt-svg"
+            viewBox="0 0 1000 1000"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <filter id="bolt-glow" x="-30%" y="-20%" width="160%" height="140%">
+                <feGaussianBlur stdDeviation="6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              d="M500,0 L486,125 L522,220 L474,350 L516,470 L468,615 L528,745 L488,885 L506,1000"
+              fill="none"
+              stroke="rgba(165, 215, 255, 0.55)"
+              strokeWidth="12"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#bolt-glow)"
+            />
+            <path
+              d="M500,0 L486,125 L522,220 L474,350 L516,470 L468,615 L528,745 L488,885 L506,1000"
+              fill="none"
+              stroke="#f4faff"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M522,220 L578,288 L602,348 M474,350 L414,412 L392,468 M516,470 L568,538 M468,615 L425,672"
+              fill="none"
+              stroke="rgba(195, 230, 255, 0.65)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <div ref={impactRef} className="thunder-impact-bottom" aria-hidden="true" />
+          <div ref={smokeRef} className="smoke-plume-layer" aria-hidden="true" />
+        </>
+      )}
+
+      {/* CSS Flame Front + Three.js Particle Fire */}
+      {isOverlayVisible && (
+        <>
+          <div ref={fireBandRef} className="burn-flame-front" aria-hidden="true" />
+          <FireCanvas
+            active={phase === 'striking' || phase === 'burning'}
+            progressRef={progressRef}
+            strikeRef={strikeRef}
+          />
+        </>
+      )}
     </section>
   );
 }
