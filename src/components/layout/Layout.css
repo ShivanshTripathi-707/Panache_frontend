@@ -163,7 +163,7 @@
 .corner-dock {
   position: fixed;
   right: 1.25rem;
-  bottom: 1.25rem;
+  bottom: 100px;
   z-index: 55;
   display: flex;
   flex-direction: column;

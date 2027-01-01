@@ -354,33 +354,53 @@
 
 /* Responsive: Tablets & Mobiles */
 @media (max-width: 900px) {
+  .event-stage {
+    /* Top logo + bottom nav (100px) ke liye safe clearance */
+    padding-top: calc(68px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+    align-items: stretch;
+  }
+
   .event-stage__watermark {
     display: none;
   }
 
   .event-stage__content {
     transform: none;
+    order: 2;
+    gap: 0.65rem;
+    min-height: 0;
   }
 
   .event-stage__inner {
-    height: 92dvh;
+    width: 100%;
+    height: 100%;
+    max-height: none;
     grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1.05fr) auto;
-    gap: 1.25rem;
-    align-content: center;
+    /* Image ko available space do, text/controls ko apni natural height */
+    grid-template-rows: minmax(170px, 1fr) auto;
+    gap: 0.9rem;
+    align-content: stretch;
   }
 
   .event-stage__media {
     order: 1;
+    width: 100%;
     height: 100%;
+    min-height: 0;
     justify-content: center;
     perspective: none;
     overflow: hidden;
+    padding-right: 0;
   }
 
   .event-stage__frame {
     width: 100%;
-    max-height: 46dvh;
+    height: 100%;
+    max-height: none;
     border-radius: 16px;
     overflow: hidden;
     transform-style: flat;
@@ -413,19 +433,19 @@
     display: none;
   }
 
-  .event-stage__content {
-    order: 2;
-    gap: 0.75rem;
-  }
-
   .event-stage__title {
-    font-size: clamp(1.55rem, 6vw, 2.2rem);
-    margin-bottom: 0.45rem;
+    font-size: clamp(1.45rem, 5.8vw, 2.1rem);
+    margin-bottom: 0.35rem;
   }
 
   .event-stage__description {
-    font-size: 0.92rem;
-    line-height: 1.5;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    /* Bahut lambe description par bottom nav se overlap bachane ke liye */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .event-stage__hint {
@@ -433,19 +453,391 @@
   }
 }
 
-/* Small phones */
 @media (max-width: 480px) {
-  .event-stage__inner {
-    width: 94%;
-    gap: 0.9rem;
+  .event-stage {
+    padding-top: calc(64px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
   }
 
-  .event-stage__frame {
-    max-height: 42dvh;
+  .event-stage__inner {
+    gap: 0.75rem;
   }
 
   .event-stage__btn {
     padding: 0.45rem 0.9rem;
     font-size: 0.8rem;
+  }
+}
+
+
+
+/* ==========================================================================
+   TEAM CHAIN SHOWCASE
+   ========================================================================== */
+.team-page {
+  --cat-accent: #38bdf8;
+  --cat-glow: rgba(56, 189, 248, 0.24);
+  --cat-badge-bg: rgba(56, 189, 248, 0.14);
+  --pos-accent: #fbbf24;
+  --pos-bg: rgba(251, 191, 36, 0.16);
+  --pos-border: rgba(251, 191, 36, 0.55);
+  width: 100%;
+  max-width: none;
+  min-height: 100dvh;
+  padding: clamp(5.5rem, 8vw, 7rem) clamp(1rem, 2.5vw, 2.25rem) 4rem;
+  box-sizing: border-box;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.09), transparent 42%),
+    radial-gradient(circle at 88% 20%, rgba(244, 114, 182, 0.08), transparent 45%),
+    #07070c;
+  color: #f5f5f7;
+}
+
+.team-page__loading,
+.team-page__empty {
+  text-align: center;
+  padding-top: 4rem;
+}
+
+.team-page__header {
+  width: 100%;
+  margin: 0 0 2.25rem;
+}
+
+.team-page__eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ff9d42;
+}
+
+.team-page__title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.team-page__subtitle {
+  margin: 0 0 1.35rem;
+  color: rgba(245, 245, 247, 0.7);
+  font-size: 0.98rem;
+}
+
+/* Category Filter Chips */
+.team-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.team-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(245, 245, 247, 0.85);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.team-filter-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--cat-accent);
+}
+
+.team-filter-chip.is-active {
+  background: var(--cat-badge-bg);
+  border-color: var(--cat-accent);
+  color: #ffffff;
+  box-shadow: 0 0 24px var(--cat-glow);
+}
+
+.team-filter-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cat-accent);
+}
+
+/* Category Groups - Full Width */
+.team-chains {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.team-chain-group {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.5rem;
+  border-radius: 22px;
+  border: 1px solid color-mix(in srgb, var(--cat-accent) 32%, transparent);
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--cat-accent) 9%, transparent),
+      rgba(13, 13, 22, 0.88) 45%
+    );
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+}
+
+.team-chain-group__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.4rem;
+}
+
+.team-chain-node-anchor {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cat-accent);
+  box-shadow: 0 0 0 5px var(--cat-badge-bg);
+  flex-shrink: 0;
+}
+
+.team-chain-group__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.team-chain-group__count {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cat-accent);
+  background: var(--cat-badge-bg);
+  border: 1px solid color-mix(in srgb, var(--cat-accent) 45%, transparent);
+}
+
+/* Full-Width Chain Track */
+.team-chain-track {
+  list-style: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  row-gap: 1.25rem;
+}
+
+.team-chain-item {
+  display: flex;
+  align-items: center;
+  flex: 1 1 240px;
+  min-width: 0;
+  opacity: 0;
+  transform: translate3d(-18px, 12px, 0) scale(0.96);
+  animation: chainNodeArrive 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: var(--chain-delay, 0ms);
+}
+
+/* Last item in a row/track does not have a trailing SVG link so it expands cleanly */
+.team-chain-item:last-child {
+  flex: 1 1 240px;
+}
+
+@keyframes chainNodeArrive {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.team-node-card {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 1.15rem 1.2rem;
+  border-radius: 16px;
+  background: rgba(16, 17, 28, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 3px solid var(--cat-accent);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.team-node-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cat-accent);
+  box-shadow: 0 14px 32px var(--cat-glow);
+}
+
+/* Highlighted members with an explicit position */
+.team-node-card.is-lead {
+  border-color: var(--pos-border);
+  border-top: 3px solid var(--pos-accent);
+  background:
+    linear-gradient(160deg, rgba(251, 191, 36, 0.11), rgba(16, 17, 28, 0.96) 55%);
+  box-shadow: 0 10px 28px rgba(251, 191, 36, 0.14);
+}
+
+.team-node-card.is-lead:hover {
+  border-color: var(--pos-accent);
+  box-shadow: 0 16px 36px rgba(251, 191, 36, 0.26);
+}
+
+.team-node-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.team-node-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--cat-accent);
+  background: var(--cat-badge-bg);
+  border: 1px solid color-mix(in srgb, var(--cat-accent) 40%, transparent);
+}
+
+.team-node-card.is-lead .team-node-avatar {
+  color: var(--pos-accent);
+  background: var(--pos-bg);
+  border-color: var(--pos-border);
+}
+
+.team-node-index {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.team-node-name {
+  margin: 0 0 0.35rem;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+/* Distinct position pill/highlight */
+.team-node-role {
+  align-self: flex-start;
+  margin: 0 0 0.65rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fde68a;
+  background: var(--pos-bg);
+  border: 1px solid var(--pos-border);
+}
+
+.team-node-phone {
+  margin-top: auto;
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--cat-accent);
+  text-decoration: none;
+}
+
+.team-node-phone:hover {
+  text-decoration: underline;
+}
+
+/* SVG Connector Link Between Chain Nodes */
+.team-chain-link {
+  width: 36px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.team-chain-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.team-chain-line-base {
+  stroke: color-mix(in srgb, var(--cat-accent) 36%, transparent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.team-chain-line-pulse {
+  stroke: var(--cat-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 26;
+  animation: chainSignalFlow 1.8s linear infinite;
+  animation-delay: var(--chain-delay, 0ms);
+}
+
+@keyframes chainSignalFlow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Mobile: Vertical Chain (unchanged behavior) */
+@media (max-width: 680px) {
+  .team-chain-group {
+    padding: 1.15rem;
+  }
+
+  .team-chain-track {
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: 0;
+  }
+
+  .team-chain-item,
+  .team-chain-item:last-child {
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .team-node-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .team-chain-link {
+    width: 24px;
+    height: 36px;
+    margin-left: 28px;
+  }
+
+  .team-chain-svg {
+    transform: rotate(90deg);
+    width: 36px;
+    height: 24px;
   }
 }
