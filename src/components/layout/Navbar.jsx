@@ -1,5 +1,5 @@
 /** Top bar on desktop & glassmorphic bottom tab bar on mobile (admin / team / leaderboard panels are never linked). */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Info,
@@ -27,9 +27,10 @@ const SECONDARY_LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [nudgePaused, setNudgePaused] = useState(false);
   const { pathname } = useLocation();
+
+  const navRef = useRef(null);
+  const hintCancelledRef = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 14);
@@ -38,17 +39,69 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Slide mobile tabs left -> right -> back at 5s; stop on any user interaction
   useEffect(() => {
-    setDrawerOpen(false);
-  }, [pathname]);
+    let rafId = 0;
+    let cancelled = false;
 
-  // Trigger the mobile tab slide hint 5s after mount; stop on hover/interaction
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setDrawerOpen(true);
-    }, 5000);
-    return () => window.clearTimeout(timer);
-  }, []);
+    const cancelHint = () => {
+      hintCancelledRef.current = true;
+      cancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+
+    const runSlideHint = () => {
+      const el = navRef.current;
+      if (!el || cancelled || hintCancelledRef.current) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll <= 8) return;
+
+      const target = Math.min(maxScroll, Math.max(48, maxScroll * 0.65));
+      const easeInOut = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const animateLeg = (from, to, duration) =>
+        new Promise((resolve) => {
+          const start = performance.now();
+          const step = (now) => {
+            if (cancelled || hintCancelledRef.current) return resolve();
+            const p = Math.min(1, (now - start) / duration);
+            el.scrollLeft = from + (to - from) * easeInOut(p);
+            if (p < 1) {
+              rafId = requestAnimationFrame(step);
+            } else {
+              resolve();
+            }
+          };
+          rafId = requestAnimationFrame(step);
+        });
+
+      (async () => {
+        await animateLeg(0, target, 650);
+        await new Promise((r) => setTimeout(r, 220));
+        await animateLeg(target, 0, 700);
+      })();
+    };
+
+    const timer = window.setTimeout(runSlideHint, 5000);
+
+    window.addEventListener('pointerdown', cancelHint, { passive: true, once: true });
+    window.addEventListener('touchstart', cancelHint, { passive: true, once: true });
+    window.addEventListener('wheel', cancelHint, { passive: true, once: true });
+    window.addEventListener('keydown', cancelHint, { once: true });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('pointerdown', cancelHint);
+      window.removeEventListener('touchstart', cancelHint);
+      window.removeEventListener('wheel', cancelHint);
+      window.removeEventListener('keydown', cancelHint);
+    };
+  }, [pathname]);
 
   const isNotificationsActive = pathname.startsWith('/notifications');
 
@@ -80,16 +133,15 @@ export default function Navbar() {
               </NavLink>
             ))}
 
-            {/* Event tab is intentionally non-redirecting for now */}
-            <button
-              type="button"
-              className="navbar__link navbar__link--event"
-              aria-disabled="true"
-              title="Event page coming soon"
+            <NavLink
+              to="/event"
+              className={({ isActive }) =>
+                `navbar__link navbar__link--event ${isActive ? 'is-active' : ''}`
+              }
             >
               <CalendarDays size={16} strokeWidth={2} aria-hidden="true" />
               <span>Event</span>
-            </button>
+            </NavLink>
           </nav>
 
           <div className="navbar__actions">
@@ -142,32 +194,32 @@ export default function Navbar() {
         </button>
       </aside>
 
-      {/* Mobile Glassmorphic Bottom Tab Bar */}
+      {/* Mobile Top-Left Logo Only */}
+      <Link
+        to="/"
+        className="mobile-top-logo"
+        aria-label="Panache S17 Home"
+      >
+        <img
+          src={panacheLogo}
+          alt="Panache Logo"
+          className="mobile-top-logo__img"
+        />
+      </Link>
+
+      {/* Mobile Glassmorphic Bottom Tab Bar (tabs only) */}
       <nav
-        className={`mobile-bottom-nav ${drawerOpen ? 'is-hint-ready' : ''} ${
-          nudgePaused ? 'is-paused' : ''
-        }`}
+        ref={navRef}
+        className="mobile-bottom-nav"
         aria-label="Mobile navigation"
-        onMouseEnter={() => setNudgePaused(true)}
-        onMouseLeave={() => setNudgePaused(false)}
-        onTouchStart={() => setNudgePaused(true)}
-        onFocusCapture={() => setNudgePaused(true)}
-        onBlurCapture={() => setNudgePaused(false)}
+        onPointerEnter={() => {
+          hintCancelledRef.current = true;
+        }}
+        onTouchStart={() => {
+          hintCancelledRef.current = true;
+        }}
       >
         <div className="mobile-bottom-nav__track">
-          <Link
-            to="/"
-            className={`mobile-tab ${pathname === '/' ? 'is-active' : ''}`}
-            aria-label="Home"
-          >
-            <img
-              src={panacheLogo}
-              alt="Panache"
-              className="mobile-tab__logo"
-            />
-            <span>Home</span>
-          </Link>
-
           {PRIMARY_LINKS.map(({ to, label, Icon }) => (
             <NavLink
               key={to}
@@ -182,14 +234,15 @@ export default function Navbar() {
             </NavLink>
           ))}
 
-          <button
-            type="button"
-            className="mobile-tab mobile-tab--event"
-            aria-disabled="true"
+          <NavLink
+            to="/event"
+            className={({ isActive }) =>
+              `mobile-tab mobile-tab--event ${isActive ? 'is-active' : ''}`
+            }
           >
             <CalendarDays size={18} strokeWidth={2} aria-hidden="true" />
             <span>Event</span>
-          </button>
+          </NavLink>
 
           {SECONDARY_LINKS.map(({ to, label, Icon }) => (
             <NavLink

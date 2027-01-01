@@ -21,6 +21,7 @@ const LeaderboardPanel = lazy(() => import('./pages/LeaderboardPanel.jsx'));
 const AttendancePanel = lazy(() => import('./pages/AttendancePanel.jsx'));
 const Notifications = lazy(() => import('./pages/Notifications.jsx'));
 const MonitorPanel = lazy(() => import('./pages/MonitorPanel.jsx'));
+const EventPage = lazy(() => import('./pages/Event.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 export default function App() {
@@ -40,6 +41,7 @@ export default function App() {
               <Route path="/team" element={<Team />} />
               <Route path="/leaderboard" element={<Leaderboard />} />
               <Route path="/query" element={<QueryPage />} />
+              <Route path="/event" element={<EventPage />} />
 
               <Route path="/student/login" element={<Student />} />
               <Route path="/student/dashboard" element={<Student />} />
