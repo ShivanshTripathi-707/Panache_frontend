@@ -1,0 +1,270 @@
+/* =========================================================
+   iPHONE GLASSMORPHISM NOTIFICATIONS — Full-Width & Dark-Ready
+   ========================================================= */
+
+.notif-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem clamp(1rem, 3vw, 3rem) 4.5rem;
+  box-sizing: border-box;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.14), transparent 55%),
+    linear-gradient(
+      180deg,
+      rgba(9, 12, 20, 0.78) 0%,
+      rgba(12, 16, 28, 0.86) 55%,
+      rgba(7, 9, 16, 0.94) 100%
+    ),
+    url('../assets/panache_bg.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+.notif-inner {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  padding: 1.15rem 1.5rem;
+  border-radius: 24px;
+  background: rgba(24, 28, 40, 0.62);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.notif-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.notif-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(226, 232, 240, 0.68);
+}
+
+.notif-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.notif-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.notif-sound-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.22s ease, transform 0.2s ease, border-color 0.22s ease;
+}
+
+.notif-sound-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
+  transform: translateY(-1px);
+}
+
+/* ---------- iOS Notification Stack ---------- */
+.notif-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.notif-banner {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.15rem 1.45rem;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(36, 42, 58, 0.68) 0%,
+    rgba(20, 24, 36, 0.78) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  will-change: transform, opacity;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.notif-banner:hover {
+  transform: translateY(-2px) scale(1.006);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.notif-banner__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.notif-app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.notif-app-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+
+.notif-audience {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.86);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.notif-time {
+  font-size: 0.78rem;
+  color: rgba(203, 213, 225, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.notif-banner__title {
+  margin: 0 0 0.28rem;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.notif-banner__body {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.25vw, 1rem);
+  line-height: 1.55;
+  color: rgba(226, 232, 240, 0.88);
+  white-space: pre-line;
+}
+
+/* ---------- Skeleton & Empty ---------- */
+.notif-banner--skeleton {
+  height: 108px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 25%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: notifShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes notifShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.notif-empty {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  border-radius: 26px;
+  background: rgba(24, 28, 40, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.notif-empty__title {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.notif-empty__sub {
+  margin: 0;
+  color: rgba(203, 213, 225, 0.72);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .notif-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.1rem;
+    border-radius: 20px;
+  }
+
+  .notif-banner {
+    padding: 1rem 1.05rem;
+    border-radius: 20px;
+  }
+
+  .notif-banner__top {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .notif-page {
+    padding: 1rem 0.75rem 3.5rem;
+    background-attachment: scroll;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notif-banner,
+  .notif-banner--skeleton,
+  .notif-sound-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
