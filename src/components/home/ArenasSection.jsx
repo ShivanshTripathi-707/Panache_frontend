@@ -138,17 +138,90 @@ const DAY_META = [
   { key: 'day3', label: 'DAY 3' },
 ];
 
+function ArenaSchedulePanel({ arena, onClose, className = '' }) {
+  return (
+    <motion.div
+      key={arena.key}
+      className={`arena-schedule ${className}`}
+      style={{ '--arena-accent': arena.accent }}
+      initial={{ opacity: 0, y: 18, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: -12, scale: 0.98 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div className="arena-schedule__head">
+        <h4>
+          {arena.title} <span>EVENT LINEUP</span>
+        </h4>
+        <button
+          type="button"
+          className="arena-schedule__close"
+          onClick={onClose}
+          aria-label="Close event list"
+        >
+          Close ✕
+        </button>
+      </div>
+
+      <div className="arena-days-grid">
+        {DAY_META.map((day, dIdx) => (
+          <motion.div
+            key={day.key}
+            className="arena-day-col"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.35,
+              delay: dIdx * 0.08,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <div className="arena-day-col__title">
+              <span>{day.label}</span>
+              <small>{arena.days[day.key].length} Events</small>
+            </div>
+
+            <ul className="arena-event-list">
+              {arena.days[day.key].map((eventName, eIdx) => (
+                <motion.li
+                  key={eventName}
+                  className="arena-event-item"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.25,
+                    delay: dIdx * 0.08 + eIdx * 0.035,
+                  }}
+                  whileHover={{ x: 6, scale: 1.015 }}
+                >
+                  {eventName}
+                </motion.li>
+              ))}
+            </ul>
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 export default function ArenasSection() {
   const [selected, setSelected] = useState(null);
 
   const handleSelect = (arena) => {
-    setSelected((prev) => (prev?.key === arena.key ? null : arena));
-    setTimeout(() => {
-      document.getElementById('arenaSchedule')?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'nearest',
-      });
-    }, 80);
+    const isClosing = selected?.key === arena.key;
+    setSelected(isClosing ? null : arena);
+
+    if (!isClosing) {
+      setTimeout(() => {
+        const isMobile = window.innerWidth <= 900;
+        const targetId = isMobile ? `arena-mobile-${arena.key}` : 'arenaSchedule';
+        document.getElementById(targetId)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest',
+        });
+      }, 90);
+    }
   };
 
   return (
@@ -163,27 +236,41 @@ export default function ArenasSection() {
         {ARENAS.map((a) => {
           const isActive = selected?.key === a.key;
           return (
-            <article
-              key={a.key}
-              className={`hp-card hp-${a.key} ${isActive ? 'is-selected' : ''}`}
-            >
-              <div className="hp-photo" style={{ backgroundImage: `url(${a.img})` }} />
-              <div className="hp-shade" />
-              <div className="hp-card-inner">
-                <div className="hp-kicker">{a.kicker}</div>
-                <h3>{a.title}</h3>
-                <p className="hp-quote">{a.quote}</p>
-                <p>{a.copy}</p>
-                {a.collab && (
-                  <p className="hp-collab">
-                    IN COLLABORATION WITH <b>CODE<span className="red">RED</span></b>
-                  </p>
-                )}
-                <button type="button" onClick={() => handleSelect(a)}>
-                  {isActive ? 'Hide events ↑' : a.cta}
-                </button>
+            <div key={a.key} className="hp-card-slot">
+              <article
+                className={`hp-card hp-${a.key} ${isActive ? 'is-selected' : ''}`}
+              >
+                <div className="hp-photo" style={{ backgroundImage: `url(${a.img})` }} />
+                <div className="hp-shade" />
+                <div className="hp-card-inner">
+                  <div className="hp-kicker">{a.kicker}</div>
+                  <h3>{a.title}</h3>
+                  <p className="hp-quote">{a.quote}</p>
+                  <p>{a.copy}</p>
+                  {a.collab && (
+                    <p className="hp-collab">
+                      IN COLLABORATION WITH <b>CODE<span className="red">RED</span></b>
+                    </p>
+                  )}
+                  <button type="button" onClick={() => handleSelect(a)}>
+                    {isActive ? 'Hide events ↑' : a.cta}
+                  </button>
+                </div>
+              </article>
+
+              {/* Mobile: opens directly below the clicked card */}
+              <div id={`arena-mobile-${a.key}`} className="arena-schedule-mobile-wrap">
+                <AnimatePresence>
+                  {isActive && (
+                    <ArenaSchedulePanel
+                      arena={a}
+                      onClose={() => setSelected(null)}
+                      className="arena-schedule--mobile"
+                    />
+                  )}
+                </AnimatePresence>
               </div>
-            </article>
+            </div>
           );
         })}
       </div>
@@ -199,70 +286,14 @@ export default function ArenasSection() {
         <span className="hp-star" aria-hidden="true">✳</span>
       </div>
 
+      {/* Desktop: opens full-width below all three cards */}
       <AnimatePresence mode="wait">
         {selected && (
-          <motion.div
-            key={selected.key}
-            className="arena-schedule"
-            style={{ '--arena-accent': selected.accent }}
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -14, scale: 0.98 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="arena-schedule__head">
-              <h4>
-                {selected.title} <span>EVENT LINEUP</span>
-              </h4>
-              <button
-                type="button"
-                className="arena-schedule__close"
-                onClick={() => setSelected(null)}
-                aria-label="Close event list"
-              >
-                Close ✕
-              </button>
-            </div>
-
-            <div className="arena-days-grid">
-              {DAY_META.map((day, dIdx) => (
-                <motion.div
-                  key={day.key}
-                  className="arena-day-col"
-                  initial={{ opacity: 0, y: 22 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.4,
-                    delay: dIdx * 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <div className="arena-day-col__title">
-                    <span>{day.label}</span>
-                    <small>{selected.days[day.key].length} Events</small>
-                  </div>
-
-                  <ul className="arena-event-list">
-                    {selected.days[day.key].map((eventName, eIdx) => (
-                      <motion.li
-                        key={eventName}
-                        className="arena-event-item"
-                        initial={{ opacity: 0, x: -12 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                          duration: 0.28,
-                          delay: dIdx * 0.1 + eIdx * 0.045,
-                        }}
-                        whileHover={{ x: 6, scale: 1.015 }}
-                      >
-                        {eventName}
-                      </motion.li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+          <ArenaSchedulePanel
+            arena={selected}
+            onClose={() => setSelected(null)}
+            className="arena-schedule--desktop"
+          />
         )}
       </AnimatePresence>
     </section>

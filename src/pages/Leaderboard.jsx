@@ -6,7 +6,7 @@ import { VIEWS } from '../utils/leaderboard.js';
 import Tabs from '../components/ui/Tabs.jsx';
 import Alert from '../components/ui/Alert.jsx';
 import crackersAudio from '../assets/audio/crackers.mp3';
-import './Pages.css';
+import './Leaderboard.css';
 
 const DIWALI_COLORS = ['#ffb703', '#fb8500', '#ff006e', '#ffd166', '#ff5400', '#38bdf8'];
 const SKYSHOTS = [
@@ -142,7 +142,7 @@ export default function Leaderboard() {
 
           {isOverall && (
             <div className="lb-audio-controls">
-              <button
+              {/* <button
                 type="button"
                 className="lb-audio-btn"
                 onClick={() => {
@@ -159,7 +159,7 @@ export default function Leaderboard() {
                 aria-pressed={!soundEnabled}
               >
                 {soundEnabled ? '🔊 Sound On' : '🔇 Sound Off'}
-              </button>
+              </button> */}
             </div>
           )}
         </header>

@@ -1,4 +1,4 @@
-/** Top bar on desktop & glassmorphic bottom tab bar on mobile (admin / team / leaderboard panels are never linked). */
+/** Top bar on desktop, compact top header + glassmorphic bottom tab bar on mobile (admin / team / leaderboard panels are never linked). */
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
@@ -31,6 +31,11 @@ export default function Navbar() {
 
   const navRef = useRef(null);
   const hintCancelledRef = useRef(false);
+
+  // Change to dynamic count/flag from API or state whenever ready
+  const unreadCount = 1;
+  const showNewTag = true;
+  const badgeText = unreadCount > 0 ? String(unreadCount) : showNewTag ? 'NEW' : '';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 14);
@@ -156,10 +161,15 @@ export default function Navbar() {
             <Link
               to="/notifications"
               className={`nav-bell ${isNotificationsActive ? 'is-active' : ''}`}
-              aria-label="Notifications"
+              aria-label={`Notifications${badgeText ? ` (${badgeText})` : ''}`}
               title="Notifications"
             >
               <Bell size={18} strokeWidth={2} aria-hidden="true" />
+              {badgeText && (
+                <span className="nav-badge" aria-hidden="true">
+                  {badgeText}
+                </span>
+              )}
             </Link>
           </div>
         </div>
@@ -194,18 +204,35 @@ export default function Navbar() {
         </button>
       </aside>
 
-      {/* Mobile Top-Left Logo Only */}
-      <Link
-        to="/"
-        className="mobile-top-logo"
-        aria-label="Panache S17 Home"
-      >
-        <img
-          src={panacheLogo}
-          alt="Panache Logo"
-          className="mobile-top-logo__img"
-        />
-      </Link>
+      {/* Mobile Top Bar: Logo on left, Notifications bell right beside it */}
+      <div className="mobile-top-bar">
+        <Link
+          to="/"
+          className="mobile-top-logo"
+          aria-label="Panache S17 Home"
+        >
+          <img
+            src={panacheLogo}
+            alt="Panache Logo"
+            className="mobile-top-logo__img"
+          />
+        </Link>
+
+        <Link
+          to="/notifications"
+          className={`mobile-top-bell ${isNotificationsActive ? 'is-active' : ''}`}
+          aria-label={`Notifications${badgeText ? ` (${badgeText})` : ''}`}
+          title="Notifications"
+        >
+          <Bell size={18} strokeWidth={2} aria-hidden="true" />
+          <span>Notifications</span>
+          {badgeText && (
+            <span className="nav-badge nav-badge--mobile" aria-hidden="true">
+              {badgeText}
+            </span>
+          )}
+        </Link>
+      </div>
 
       {/* Mobile Glassmorphic Bottom Tab Bar (tabs only) */}
       <nav
@@ -275,15 +302,6 @@ export default function Navbar() {
           >
             <ShieldCheck size={18} strokeWidth={2} aria-hidden="true" />
             <span>Faculty</span>
-          </Link>
-
-          <Link
-            to="/notifications"
-            className={`mobile-tab ${isNotificationsActive ? 'is-active' : ''}`}
-            aria-label="Notifications"
-          >
-            <Bell size={18} strokeWidth={2} aria-hidden="true" />
-            <span>Alerts</span>
           </Link>
         </div>
       </nav>

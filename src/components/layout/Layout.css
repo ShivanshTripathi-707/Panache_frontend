@@ -87,13 +87,7 @@
 }
 
 .navbar__link--event {
-  cursor: default;
-  opacity: 0.72;
-}
-
-.navbar__link--event:hover {
-  color: #cfd3dd;
-  background: transparent;
+  opacity: 0.92;
 }
 
 /* Right Actions + Bell */
@@ -139,6 +133,7 @@
 }
 
 .nav-bell {
+  position: relative;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -157,6 +152,25 @@
   border-color: rgba(255, 183, 3, 0.55);
   background: rgba(255, 183, 3, 0.14);
   transform: translateY(-1px);
+}
+
+.nav-badge {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #ff3b7f;
+  color: #ffffff;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  white-space: nowrap;
+  box-shadow: 0 0 0 2px rgba(8, 8, 12, 0.92);
+  pointer-events: none;
 }
 
 /* ================= DESKTOP BOTTOM-RIGHT HOVER DOCK ================= */
@@ -235,8 +249,10 @@
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
 }
 
-/* ================= MOBILE TOP-LEFT LOGO & BOTTOM TAB BAR ================= */
+/* ================= MOBILE TOP BAR & BOTTOM TAB BAR ================= */
+.mobile-top-bar,
 .mobile-top-logo,
+.mobile-top-bell,
 .mobile-bottom-nav {
   display: none;
 }
@@ -247,29 +263,81 @@
     display: none;
   }
 
-  .mobile-top-logo {
+  .mobile-top-bar {
     position: fixed;
     top: max(0.7rem, env(safe-area-inset-top));
-    left: 0.85rem;
+    left: 0.75rem;
+    right: 0.75rem;
     z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    pointer-events: none;
+  }
+
+  .mobile-top-logo,
+  .mobile-top-bell {
+    pointer-events: auto;
+    flex-shrink: 0;
+  }
+
+  .mobile-top-logo {
     display: inline-flex;
     align-items: center;
-    padding: 0.25rem;
+    height: 44px;
+    padding: 0.25rem 0.55rem;
     border-radius: 12px;
-    background: rgba(14, 15, 22, 0.58);
+    background: rgba(14, 15, 22, 0.72);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.14);
     text-decoration: none;
+    max-width: calc(100% - 140px);
   }
 
   .mobile-top-logo__img {
-    height: 36px;
+    height: 34px;
     width: auto;
-    max-width: 128px;
+    max-width: 118px;
     object-fit: contain;
     border-radius: 8px;
     display: block;
+  }
+
+  .mobile-top-bell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 44px;
+    padding: 0 0.85rem;
+    border-radius: 999px;
+    background: rgba(14, 15, 22, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f4f5f8;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .mobile-top-bell.is-active {
+    color: #ffb703;
+    border-color: rgba(255, 183, 3, 0.55);
+    background: rgba(255, 183, 3, 0.16);
+  }
+
+  .nav-badge--mobile {
+    position: static;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    line-height: 18px;
+    box-shadow: none;
+    margin-left: 0.15rem;
   }
 
   .mobile-bottom-nav {
@@ -328,8 +396,7 @@
   }
 
   .mobile-tab--event {
-    cursor: default;
-    opacity: 0.68;
+    opacity: 0.92;
   }
 
   .mobile-tab.is-active {
@@ -352,6 +419,7 @@
 /* ================= PRE-LAUNCH LOCK INTEGRATION ================= */
 html[data-panache-launch-locked="true"] header.navbar,
 html[data-panache-launch-locked="true"] aside.corner-dock,
+html[data-panache-launch-locked="true"] div.mobile-top-bar,
 html[data-panache-launch-locked="true"] a.mobile-top-logo,
 html[data-panache-launch-locked="true"] nav.mobile-bottom-nav {
   display: none;
