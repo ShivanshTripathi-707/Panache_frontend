@@ -841,3 +841,638 @@
     height: 24px;
   }
 }
+
+
+
+/* =========================================================
+   PANACHE LEADERBOARD — White Glass, Darkened Podium BG,
+   Crackers/Skyshots, Diwali Garland & Dotted Day-Wise Flow
+   ========================================================= */
+
+.lb-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem 1rem 4.5rem;
+  box-sizing: border-box;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(250, 252, 255, 0.72) 0%,
+      rgba(241, 245, 252, 0.80) 55%,
+      rgba(232, 238, 248, 0.88) 100%
+    ),
+    url('../assets/panache_bg.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+.lb-shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 2.1rem 1.75rem 3.2rem;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 24px 64px rgba(15, 23, 42, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.lb-shell--center {
+  min-height: 68vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Header & Audio Controls ---------- */
+.lb-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.lb-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.lb-brand__title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  color: #0f172a;
+}
+
+.lb-brand__sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.lb-heading {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.lb-audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+}
+
+.lb-audio-btn {
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.86);
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.lb-audio-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+}
+
+.lb-audio-btn.is-muted {
+  opacity: 0.72;
+}
+
+/* ---------- Tabs ---------- */
+.lb-tabs-wrap [role='tablist'],
+.lb-tabs-wrap .tabs__bar {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  margin: 0 auto 2.25rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  flex-wrap: wrap;
+}
+
+.lb-tabs-wrap [role='tablist'] button,
+.lb-tabs-wrap .tabs__bar button {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.lb-tabs-wrap [role='tablist'] button[aria-selected='true'],
+.lb-tabs-wrap .tabs__bar button.active,
+.lb-tabs-wrap .tabs__bar button[data-active='true'] {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+/* ---------- Loading & Empty & Coming Soon ---------- */
+.lb-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+.lb-spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid rgba(15, 23, 42, 0.12);
+  border-top-color: #0f172a;
+  animation: lbSpin 0.8s linear infinite;
+}
+
+@keyframes lbSpin {
+  to { transform: rotate(360deg); }
+}
+
+.lb-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.lb-coming-soon {
+  width: 100%;
+  max-width: 680px;
+  padding: 3.5rem 2rem;
+  text-align: center;
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 252, 0.75));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+}
+
+.lb-brand-tag {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  color: #334155;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(203, 213, 225, 0.75);
+  margin-bottom: 1.2rem;
+}
+
+.lb-coming-soon__title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.lb-sparkle {
+  color: #d4af37;
+  font-size: 0.65em;
+  animation: lbPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes lbPulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.lb-coming-soon__text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+/* =========================================================
+   OVERALL: DARKENED panache_bg.jpeg PODIUM + SKYSHOTS
+   ========================================================= */
+.lb-overall-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.lb-podium-arena {
+  position: relative;
+  padding: 2.4rem 1.25rem 2.2rem;
+  border-radius: 26px;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(9, 13, 24, 0.76) 0%,
+      rgba(15, 20, 36, 0.84) 100%
+    ),
+    url('../assets/panache_bg.jpeg');
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 54px rgba(9, 13, 24, 0.34);
+  overflow: hidden;
+}
+
+.lb-skyshots-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lb-skyshot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  box-shadow:
+    0 0 0 2px var(--shot-color),
+    0 0 26px var(--shot-color),
+    24px 0 0 -5px var(--shot-color),
+    -24px 0 0 -5px var(--shot-color),
+    0 24px 0 -5px var(--shot-color),
+    0 -24px 0 -5px var(--shot-color),
+    17px 17px 0 -6px var(--shot-color),
+    -17px -17px 0 -6px var(--shot-color),
+    17px -17px 0 -6px var(--shot-color),
+    -17px 17px 0 -6px var(--shot-color);
+  opacity: 0;
+  animation: skyshotBurst 2.9s ease-out var(--shot-delay) infinite;
+}
+
+@keyframes skyshotBurst {
+  0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0; }
+  18% { opacity: 1; }
+  75% { opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.75); opacity: 0; }
+}
+
+.lb-cracker-spark {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cc);
+  box-shadow: 0 0 12px var(--cc);
+  opacity: 0;
+  animation: crackerPop 1.8s ease-out var(--cd) infinite;
+}
+
+@keyframes crackerPop {
+  0% { transform: scale(0.2); opacity: 0; }
+  30% { transform: scale(1.45); opacity: 1; }
+  100% { transform: translateY(-28px) scale(0.1); opacity: 0; }
+}
+
+/* Cycle-race podium layout: #1 on top center, #2 & #3 beside it */
+.lb-podium-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'first first'
+    'second third';
+  gap: 1.15rem;
+  align-items: stretch;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.lb-podium-box {
+  position: relative;
+  border-radius: 20px;
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+}
+
+.lb-podium-slot--1 {
+  grid-area: first;
+  max-width: 430px;
+  width: 100%;
+  justify-self: center;
+  padding: 1.65rem 1.8rem;
+  background: linear-gradient(140deg, #fffbe6 0%, #f7d358 45%, #c98f0a 100%);
+  box-shadow:
+    0 18px 42px rgba(201, 143, 10, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+.lb-podium-slot--2 {
+  grid-area: second;
+  background: linear-gradient(140deg, #ffffff 0%, #cbd5e1 55%, #8b9bb0 100%);
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+.lb-podium-slot--3 {
+  grid-area: third;
+  background: linear-gradient(140deg, #fff1e6 0%, #dc9b6c 55%, #9c582b 100%);
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.8);
+}
+
+.lb-podium-box__top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.lb-podium-rank {
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #0f172a;
+}
+
+.lb-podium-medal {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.lb-podium-box__name {
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 800;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   OVERALL: DIWALI STRING LIGHTS + TOP-TO-BOTTOM FALL
+   ========================================================= */
+.lb-diwali-section {
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+.lb-diwali-wire {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 0.75rem 1.25rem;
+  border-top: 2px solid rgba(30, 41, 59, 0.35);
+  border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+}
+
+.lb-bulb {
+  width: 12px;
+  height: 18px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--bulb-color);
+  box-shadow: 0 0 12px var(--bulb-color), 0 4px 14px var(--bulb-color);
+  transform-origin: top center;
+  animation: bulbSway 2.4s ease-in-out var(--bulb-delay) infinite alternate;
+}
+
+@keyframes bulbSway {
+  0% { transform: rotate(-7deg); filter: brightness(0.85); }
+  100% { transform: rotate(7deg); filter: brightness(1.3); }
+}
+
+.lb-diwali-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lb-diwali-list::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #ffb703,
+    #fb8500,
+    #ff006e,
+    #ffd166,
+    #38bdf8,
+    #ffb703
+  );
+  background-size: 100% 240%;
+  box-shadow: 0 0 12px rgba(255, 183, 3, 0.55);
+  animation: cordFlow 5s linear infinite;
+}
+
+@keyframes cordFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
+}
+
+.lb-diwali-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.88rem 1.2rem;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(244, 247, 252, 0.84));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.lb-diwali-node {
+  position: absolute;
+  left: -1.35rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bulb-color);
+  box-shadow: 0 0 10px var(--bulb-color);
+}
+
+/* =========================================================
+   DAY-WISE: TOP-TO-BOTTOM FALL WITH DOTTED CONNECTORS
+   (Eliminated teams are NOT connected by dotted lines)
+   ========================================================= */
+.lb-dotted-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.lb-dotted-item {
+  position: relative;
+  padding-bottom: 1.35rem;
+}
+
+.lb-dotted-item:last-child {
+  padding-bottom: 0;
+}
+
+.lb-dotted-item.has-connector::after {
+  content: '';
+  position: absolute;
+  left: 2.05rem;
+  top: calc(100% - 1.35rem);
+  height: 1.35rem;
+  width: 0;
+  border-left: 2.5px dotted rgba(15, 23, 42, 0.42);
+}
+
+.lb-dotted-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.92rem 1.25rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(241, 245, 252, 0.86));
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 10px 24px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* Top 3 accent colors inside Day-Wise */
+.lb-row--r1 {
+  background: linear-gradient(135deg, #fff9db 0%, #f5d061 52%, #d4a017 100%);
+  box-shadow: 0 14px 32px rgba(212, 160, 23, 0.32);
+}
+
+.lb-row--r2 {
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 55%, #94a3b8 100%);
+  box-shadow: 0 12px 26px rgba(100, 116, 139, 0.25);
+}
+
+.lb-row--r3 {
+  background: linear-gradient(135deg, #fff0e5 0%, #d7976b 55%, #a86438 100%);
+  box-shadow: 0 12px 26px rgba(168, 100, 56, 0.25);
+}
+
+/* Shared Badges & Text */
+.lb-rank-badge {
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  background: rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.lb-team-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lb-crown {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.lb-tag-out {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.14);
+  color: #b91c1c;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  flex-shrink: 0;
+}
+
+.lb-row--out {
+  opacity: 0.62;
+  filter: grayscale(0.5);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .lb-shell {
+    padding: 1.4rem 1rem 2.2rem;
+    border-radius: 20px;
+  }
+
+  .lb-podium-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'first'
+      'second'
+      'third';
+  }
+}
+
+@media (max-width: 480px) {
+  .lb-page {
+    padding: 1rem 0.55rem 3rem;
+    background-attachment: scroll;
+  }
+
+  .lb-bulb:nth-child(even) {
+    display: none;
+  }
+
+  .lb-dotted-row {
+    padding: 0.82rem 0.95rem;
+  }
+}
