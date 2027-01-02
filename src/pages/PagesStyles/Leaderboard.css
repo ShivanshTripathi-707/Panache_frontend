@@ -16,7 +16,7 @@
       rgba(7, 13, 28, 0.34) 55%,
       rgba(4, 7, 16, 0.48) 100%
     ),
-    url('../assets/panache_bg.jpeg');
+    url('../../assets/panache_bg.jpeg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

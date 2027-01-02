@@ -6,7 +6,7 @@ import { VIEWS } from '../utils/leaderboard.js';
 import Tabs from '../components/ui/Tabs.jsx';
 import Alert from '../components/ui/Alert.jsx';
 import crackersAudio from '../assets/audio/crackers.mp3';
-import './Leaderboard.css';
+import './PagesStyles/Leaderboard.css';
 
 const DIWALI_COLORS = ['#ffb703', '#fb8500', '#ff006e', '#ffd166', '#ff5400', '#38bdf8'];
 const SKYSHOTS = [

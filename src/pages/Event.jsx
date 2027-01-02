@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import './Pages.css';
+import './PagesStyles/Pages.css';
 
 import img1 from '../assets/img1.jpeg';
 import img2 from '../assets/img2.jpeg';

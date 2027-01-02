@@ -8,15 +8,16 @@
   width: 100%;
   padding: 2rem clamp(1rem, 3vw, 3rem) 4.5rem;
   box-sizing: border-box;
+  background-color: #090c14;
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.14), transparent 55%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
     linear-gradient(
       180deg,
-      rgba(9, 12, 20, 0.78) 0%,
-      rgba(12, 16, 28, 0.86) 55%,
-      rgba(7, 9, 16, 0.94) 100%
+      rgba(9, 12, 20, 0.34) 0%,
+      rgba(12, 16, 28, 0.42) 55%,
+      rgba(7, 9, 16, 0.56) 100%
     ),
-    url('../assets/panache_bg.jpeg');
+    url('../../assets/panache_bg.jpeg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

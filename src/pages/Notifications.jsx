@@ -5,7 +5,7 @@ import { api } from '../services/api.js';
 import { fail } from '../utils/toast.js';
 import AlertsButton from '../components/ui/AlertsButton.jsx';
 import notificationAudio from '../assets/audio/notification.mp3';
-import './Notifications.css';
+import './PagesStyles/Notifications.css';
 
 export default function Notifications() {
   const [items, setItems] = useState(null);
