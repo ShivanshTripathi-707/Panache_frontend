@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../services/api.js';
 import Alert from '../components/ui/Alert.jsx';
-import './Pages.css';
+import './PagesStyles/Pages.css';
 
 const CATEGORY_PALETTE = [
   { accent: '#38bdf8', glow: 'rgba(56, 189, 248, 0.24)', badgeBg: 'rgba(56, 189, 248, 0.14)' },
