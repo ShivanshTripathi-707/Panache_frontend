@@ -1,7 +1,8 @@
 /** Public "Query" page: anyone can send a question to the student council. */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../services/api.js';
 import { TextField, EmailField, TextArea } from '../components/ui/Fields.jsx';
+import Select from '../components/ui/Select.jsx';
 import Alert from '../components/ui/Alert.jsx';
 
 const CSS = `
@@ -99,6 +100,7 @@ const CSS = `
   }
 
   .qp input:not([type="radio"]):not([type="checkbox"]),
+  .qp select,
   .qp textarea {
     width: 100%;
     padding: 13px 16px;
@@ -118,11 +120,16 @@ const CSS = `
     color: rgba(255, 255, 255, 0.65);
   }
 
-  .qp input:focus, .qp textarea:focus {
+  .qp input:focus, .qp select:focus, .qp textarea:focus {
     border-color: #ffd670;
     background: rgba(15, 8, 25, 0.45) !important;
     box-shadow: 0 0 0 4px rgba(255, 214, 112, 0.22);
     transform: translateY(-1px);
+  }
+
+  .qp select option {
+    background: #180b26;
+    color: #ffffff;
   }
 
   .qp-roles {
@@ -212,13 +219,18 @@ const CSS = `
   }
 `;
 
-const BLANK = { name: '', email: '', role: '', message: '', website: '' };
+const BLANK = { name: '', department: '', email: '', role: '', message: '', website: '' };
 
 export default function Query() {
   const [form, setForm] = useState(BLANK);
+  const [departments, setDepartments] = useState([]);
   const [error, setError] = useState();
   const [done, setDone] = useState('');
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    api('/departments').then(setDepartments).catch(() => {});
+  }, []);
 
   const set = (key) => (value) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -283,6 +295,14 @@ export default function Query() {
               onChange={set('email')}
             />
           </div>
+
+          <Select
+            label="Concerned Committee / Department"
+            placeholder="Choose a committee"
+            value={form.department}
+            onChange={set('department')}
+            options={departments}
+          />
 
           <div className="qp-roles" role="radiogroup" aria-label="Role">
             <span>Submitting As</span>
