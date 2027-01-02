@@ -7,6 +7,7 @@ import { remember, recall } from '../utils/session.js';
 import LoginForm from '../components/forms/LoginForm.jsx';
 import AlertsButton from '../components/ui/AlertsButton.jsx';
 import { linkPush } from '../utils/push.js';
+import './PagesStyles/StudentLogin.css'
 
 export default function Student() {
   const navigate = useNavigate();
