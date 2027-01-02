@@ -1,5 +1,5 @@
-/** Public "Query" page: send a question to the student council, or ask the AI helper first. */
-import { useEffect, useRef, useState } from 'react';
+/** Public "Query" page: anyone can send a question to the student council. */
+import { useEffect, useState } from 'react';
 import { api } from '../services/api.js';
 import { TextField, EmailField, TextArea } from '../components/ui/Fields.jsx';
 import Select from '../components/ui/Select.jsx';
@@ -67,44 +67,6 @@ const CSS = `
     margin: 0 auto 24px;
     max-width: 540px;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
-  }
-
-  .qp-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin: 0 auto 26px;
-    padding: 6px;
-    width: fit-content;
-    border-radius: 999px;
-    background: rgba(15, 8, 25, 0.32);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.26);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
-  }
-
-  .qp-tabs button {
-    border: 0;
-    border-radius: 999px;
-    padding: 11px 24px;
-    font-family: inherit;
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-    color: #ffffff;
-    background: transparent;
-    transition: all 0.25s ease;
-  }
-
-  .qp-tabs button:hover:not([aria-pressed="true"]) {
-    background: rgba(255, 255, 255, 0.12);
-  }
-
-  .qp-tabs button[aria-pressed="true"] {
-    background: linear-gradient(135deg, #ffd670 0%, #ff7a59 100%);
-    color: #16071c;
-    box-shadow: 0 6px 20px rgba(255, 138, 92, 0.45);
   }
 
   .qp-card, .qp form {
@@ -255,211 +217,11 @@ const CSS = `
     opacity: 0.55;
     cursor: default;
   }
-
-  .qp-log {
-    height: 340px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 8px 4px;
-    margin-bottom: 14px;
-  }
-
-  .qp-msg {
-    margin: 0;
-    max-width: 82%;
-    align-self: flex-start;
-    padding: 13px 16px;
-    border-radius: 18px 18px 18px 4px;
-    background: rgba(15, 8, 25, 0.48);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    line-height: 1.55;
-    font-size: 0.95rem;
-  }
-
-  .qp-msg.is-me {
-    align-self: flex-end;
-    border-radius: 18px 18px 4px 18px;
-    background: linear-gradient(135deg, #ffd670 0%, #ff8e6e 100%);
-    color: #16071c;
-    font-weight: 700;
-  }
-
-  .qp-ideas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .qp-ideas button, .qp-link {
-    width: auto;
-    display: inline-block;
-    border: 1px solid rgba(255, 214, 112, 0.48);
-    border-radius: 999px;
-    padding: 8px 15px;
-    margin-top: 12px;
-    background: rgba(15, 8, 25, 0.35);
-    color: #ffe2a6;
-    font-family: inherit;
-    font-size: 0.86rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: none;
-    transition: all 0.2s ease;
-  }
-
-  .qp-ideas button:hover, .qp-link:hover {
-    background: rgba(255, 214, 112, 0.22);
-    border-color: #ffd670;
-    transform: translateY(-1px);
-  }
-
-  .qp-ask {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    padding: 0 !important;
-    border: 0 !important;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-  }
-
-  .qp-ask input {
-    margin: 0 !important;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .qp-ask button {
-    width: auto !important;
-    margin: 0 !important;
-    padding: 13px 22px !important;
-  }
-
-  .qp [hidden] {
-    display: none;
-  }
 `;
-
-const IDEAS = [
-  'What is Panache S17?',
-  'Which arena is for sports?',
-  'What is happening in Pragati?',
-];
-
-function AskAI({ onEscalate }) {
-  const [chat, setChat] = useState([]);
-  const [text, setText] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const log = useRef(null);
-
-  useEffect(() => {
-    if (log.current) {
-      log.current.scrollTop = log.current.scrollHeight;
-    }
-  }, [chat, busy]);
-
-  const ask = async (question) => {
-    const content = question.trim();
-    if (!content || busy) return;
-    const next = [...chat, { role: 'user', content }];
-    setChat(next);
-    setText('');
-    setError('');
-    setBusy(true);
-    try {
-      const reply = await api('/public/chat', {
-        method: 'POST',
-        body: { messages: next.slice(-8) },
-      });
-      const answerText =
-        typeof reply === 'string'
-          ? reply
-          : reply?.reply ||
-            reply?.message ||
-            'Thanks for asking! Check the Panache S17 schedule or message the council for details.';
-      setChat([...next, { role: 'assistant', content: answerText }]);
-    } catch (e) {
-      setChat(chat);
-      setText(content);
-      setError(e.message || 'Unable to reach AI assistant right now.');
-    }
-    setBusy(false);
-  };
-
-  const lastQuestion = chat.filter((m) => m.role === 'user').at(-1)?.content;
-
-  return (
-    <div className="qp-card">
-      <div className="qp-log" ref={log} aria-live="polite">
-        <p className="qp-msg">
-          Welcome to <strong>Panache S17</strong>! Ask me anything about events,
-          venues, schedules, or rules.{' '}
-          <em>
-            (AI responses are for quick guidance—please verify official deadlines
-            with the council.)
-          </em>
-        </p>
-        {chat.map((m, i) => (
-          <p key={i} className={'qp-msg ' + (m.role === 'user' ? 'is-me' : '')}>
-            {m.content}
-          </p>
-        ))}
-        {busy && <p className="qp-msg">Checking Panache S17 details...</p>}
-      </div>
-
-      {!chat.length && (
-        <div className="qp-ideas">
-          {IDEAS.map((q) => (
-            <button key={q} type="button" onClick={() => ask(q)}>
-              {q}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {error && <Alert title={error} />}
-
-      <form
-        className="qp-ask"
-        onSubmit={(e) => {
-          e.preventDefault();
-          ask(text);
-        }}
-      >
-        <input
-          aria-label="Your question"
-          placeholder="Ask about events, venues, passes, or rules..."
-          maxLength={500}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-        />
-        <button className="btn qp-btn" disabled={busy || !text.trim()}>
-          Ask →
-        </button>
-      </form>
-
-      {lastQuestion && (
-        <button
-          type="button"
-          className="qp-link"
-          onClick={() => onEscalate(lastQuestion)}
-        >
-          Need a formal answer? Forward this to the Student Council →
-        </button>
-      )}
-    </div>
-  );
-}
 
 const BLANK = { name: '', department: '', email: '', role: '', message: '', website: '' };
 
 export default function Query() {
-  const [tab, setTab] = useState('form');
   const [form, setForm] = useState(BLANK);
   const [departments, setDepartments] = useState([]);
   const [error, setError] = useState();
@@ -486,11 +248,22 @@ export default function Query() {
     setBusy(false);
   };
 
-  const sendToCouncil = (message) => {
-    set('message')(message.slice(0, 2000));
-    setDone('');
-    setTab('form');
-  };
+  if (done) {
+    return (
+      <div className="qp-wrap">
+        <section className="page qp">
+          <style>{CSS}</style>
+          <div className="qp-card">
+            <h2>Query Received</h2>
+            <Alert type="ok" title={done} />
+            <button className="btn qp-btn" onClick={() => setDone('')}>
+              Submit Another Query
+            </button>
+          </div>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="qp-wrap">
@@ -499,109 +272,79 @@ export default function Query() {
         <header className="qp-intro">
           <h1>Need Help With Panache S17?</h1>
           <p>
-            Get instant answers from our AI Fest Assistant, or message the Student
-            Council directly for an official reply via email.
+            Have a question or concern? Message the Student Council directly and
+            receive an official reply on your college email.
           </p>
-          <div className="qp-tabs">
-            {[
-              ['form', '✉️ Message Council'],
-              ['ai', '✦ AI Fest Assistant'],
-            ].map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={tab === id}
-                onClick={() => setTab(id)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
         </header>
 
-        <div hidden={tab !== 'ai'}>
-          <AskAI onEscalate={sendToCouncil} />
-        </div>
+        <form className="qp-card" onSubmit={submit}>
+          <div className="qp-grid">
+            <TextField
+              label="Full Name"
+              placeholder="Enter your full name"
+              required
+              maxLength={100}
+              value={form.name}
+              onChange={set('name')}
+            />
+            <EmailField
+              label="Official College Email"
+              placeholder="you@college.edu"
+              required
+              value={form.email}
+              onChange={set('email')}
+            />
+          </div>
 
-        <div hidden={tab !== 'form'}>
-          {done ? (
-            <div className="qp-card">
-              <h2>Query Received</h2>
-              <Alert type="ok" title={done} />
-              <button className="btn qp-btn" onClick={() => setDone('')}>
-                Submit Another Query
-              </button>
-            </div>
-          ) : (
-            <form className="qp-card" onSubmit={submit}>
-              <div className="qp-grid">
-                <TextField
-                  label="Full Name"
-                  placeholder="Enter your full name"
+          <Select
+            label="Concerned Committee / Department"
+            placeholder="Choose a committee"
+            value={form.department}
+            onChange={set('department')}
+            options={departments}
+          />
+
+          <div className="qp-roles" role="radiogroup" aria-label="Role">
+            <span>Submitting As</span>
+            {['Faculty', 'Student'].map((role) => (
+              <label key={role} className={form.role === role ? 'is-on' : ''}>
+                <input
+                  type="radio"
+                  name="role"
                   required
-                  maxLength={100}
-                  value={form.name}
-                  onChange={set('name')}
+                  checked={form.role === role}
+                  onChange={() => set('role')(role)}
                 />
-                <EmailField
-                  label="Official College Email"
-                  placeholder="you@college.edu"
-                  required
-                  value={form.email}
-                  onChange={set('email')}
-                />
-              </div>
+                {role}
+              </label>
+            ))}
+          </div>
 
-              <Select
-                label="Concerned Committee / Department"
-                placeholder="Choose a committee"
-                value={form.department}
-                onChange={set('department')}
-                options={departments}
-              />
+          <TextArea
+            label="How Can We Assist You?"
+            required
+            rows={6}
+            maxLength={2000}
+            placeholder="Share event details, registration ID, or your specific question..."
+            value={form.message}
+            onChange={set('message')}
+          />
 
-              <div className="qp-roles" role="radiogroup" aria-label="Role">
-                <span>Submitting As</span>
-                {['Faculty', 'Student'].map((role) => (
-                  <label key={role} className={form.role === role ? 'is-on' : ''}>
-                    <input
-                      type="radio"
-                      name="role"
-                      required
-                      checked={form.role === role}
-                      onChange={() => set('role')(role)}
-                    />
-                    {role}
-                  </label>
-                ))}
-              </div>
+          {/* hidden spam trap: people never see it, bots fill it */}
+          <input
+            className="trap"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={form.website}
+            onChange={(e) => set('website')(e.target.value)}
+          />
 
-              <TextArea
-                label="How Can We Assist You?"
-                required
-                rows={6}
-                maxLength={2000}
-                placeholder="Share event details, registration ID, or your specific question..."
-                value={form.message}
-                onChange={set('message')}
-              />
-
-              <input
-                className="trap"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                value={form.website}
-                onChange={(e) => set('website')(e.target.value)}
-              />
-
-              {error && <Alert title={error.message} />}
-              <button className="btn qp-btn" disabled={busy}>
-                {busy ? 'Sending to Council...' : 'Send to Student Council →'}
-              </button>
-            </form>
-          )}
-        </div>
+          {error && <Alert title={error.message} />}
+          <button className="btn qp-btn" disabled={busy}>
+            {busy ? 'Sending to Council...' : 'Send to Student Council →'}
+          </button>
+        </form>
       </section>
     </div>
   );
