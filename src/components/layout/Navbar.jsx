@@ -16,7 +16,7 @@ import panacheLogo from '../../assets/panache_logo.png';
 import './Layout.css';
 
 const PRIMARY_LINKS = [
-  { to: '/about', label: 'About', Icon: Info },
+  { to: '/decorem', label: 'Decorem', Icon: Info },
   { to: '/leaderboard', label: 'Leaderboard', Icon: Trophy },
 ];
 

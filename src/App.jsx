@@ -8,7 +8,7 @@ import Footer from './components/layout/Footer.jsx';
 import PageTransition from './components/layout/PageTransition.jsx';
 import Home from './pages/Home.jsx';
 
-const About = lazy(() => import('./pages/About.jsx'));
+const Decorem = lazy(() => import('./pages/Decorem.jsx'));
 const Team = lazy(() => import('./pages/Team.jsx'));
 const Leaderboard = lazy(() => import('./pages/Leaderboard.jsx'));
 const QueryPage = lazy(() => import('./pages/Query.jsx'));
@@ -37,7 +37,7 @@ export default function App() {
           <PageTransition key={location.pathname}>
             <Routes location={location}>
               <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
+              <Route path="/decorem" element={<Decorem />} />
               <Route path="/team" element={<Team />} />
               <Route path="/leaderboard" element={<Leaderboard />} />
               <Route path="/query" element={<QueryPage />} />

@@ -2,16 +2,16 @@ import vguLogo from '../../assets/vgu_logo.png';
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
-import { Flame, Sparkles, Volume2, VolumeX, Zap } from 'lucide-react';
+import { Flame, Volume2, VolumeX, Zap } from 'lucide-react';
 import img15 from '../../assets/img15.jpeg';
-import img1 from '../../assets/img1.jpeg';
+import img16 from '../../assets/img16.jpeg';
 import burnAudioSrc from '../../assets/audio/burn.mp3';
 import thunderAudioSrc from '../../assets/audio/thunderstorm.mp3';
 import FireCanvas from './FireCanvas';
 import './Home.css';
 
-const STRIKE_DURATION = 0.72; // snappy centered lightning strike
-const BURN_DURATION = 5.2;    // slow bottom-right to top-left burn
+const STRIKE_DURATION = 0.72;
+const BURN_DURATION = 5.2;
 
 export default function Hero({ onLaunched }) {
   const [phase, setPhase] = useState('locked'); // 'locked' | 'striking' | 'burning' | 'revealed'
@@ -31,7 +31,6 @@ export default function Hero({ onLaunched }) {
   const burnAudioRef = useRef(null);
   const tlRef = useRef(null);
 
-  // Lock scroll & hide navbar until reveal completes
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
@@ -50,7 +49,6 @@ export default function Hero({ onLaunched }) {
     };
   }, [phase]);
 
-  // Cleanup timeline & both audio elements on unmount
   useEffect(() => {
     return () => {
       tlRef.current?.kill();
@@ -79,7 +77,7 @@ export default function Hero({ onLaunched }) {
     try {
       await audio.play();
     } catch {
-      // Ignore autoplay block; visual animation still runs
+      // Ignore autoplay block
     }
   };
 
@@ -114,7 +112,6 @@ export default function Hero({ onLaunched }) {
       },
     });
 
-    // 1. Fast, centered realistic lightning strike
     tlRef.current
       .to(flashRef.current, { opacity: 0.72, duration: 0.035, ease: 'power4.out' }, 0.02)
       .to(flashRef.current, { opacity: 0, duration: 0.09, ease: 'power3.out' }, 0.06)
@@ -126,11 +123,7 @@ export default function Hero({ onLaunched }) {
       )
       .to(flashRef.current, { opacity: 0.42, duration: 0.03, ease: 'power2.out' }, 0.14)
       .to(flashRef.current, { opacity: 0, duration: 0.12, ease: 'power2.out' }, 0.17)
-      .to(
-        impactRef.current,
-        { opacity: 0.85, scale: 1.25, duration: 0.12, ease: 'power3.out' },
-        0.05
-      )
+      .to(impactRef.current, { opacity: 0.85, scale: 1.25, duration: 0.12, ease: 'power3.out' }, 0.05)
       .fromTo(
         smokeRef.current,
         { opacity: 0, y: 18, scale: 0.95 },
@@ -177,7 +170,6 @@ export default function Hero({ onLaunched }) {
         },
         0.05
       )
-      // 2. Burn sweep from bottom-right to top-left + audio crossfade
       .add(() => {
         setPhase('burning');
         playSafe(burn);
@@ -193,13 +185,8 @@ export default function Hero({ onLaunched }) {
           onUpdate: () => {
             const pct = `${(state.p * 100).toFixed(2)}%`;
             progressRef.current = gsap.utils.clamp(0, 1, (state.p + 0.18) / 1.43);
-
-            if (coverRef.current) {
-              coverRef.current.style.setProperty('--burn-pos', pct);
-            }
-            if (fireBandRef.current) {
-              fireBandRef.current.style.setProperty('--burn-pos', pct);
-            }
+            if (coverRef.current) coverRef.current.style.setProperty('--burn-pos', pct);
+            if (fireBandRef.current) fireBandRef.current.style.setProperty('--burn-pos', pct);
           },
         },
         STRIKE_DURATION
@@ -234,38 +221,63 @@ export default function Hero({ onLaunched }) {
         </button>
       )}
 
-      {/* Revealed Background: darkened img1.jpeg */}
       <div
-        className="hero-after-layer"
-        style={{ backgroundImage: `url(${img1})` }}
+        className="hero-after-layer hp-hero hp-hero--revealed"
+        id="home"
+        style={{ '--hp-hero-bg': `url(${img16})` }}
       >
-        <img
-          src={vguLogo}
-          alt="VGU Logo"
-          className="after-logo"
-        />
-
         <motion.div
-          className="after-content"
-          initial={{ opacity: 0, y: 36, scale: 0.96 }}
+          className="hp-hero-inner"
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
           animate={
             phase === 'burning' || phase === 'revealed'
               ? { opacity: 1, y: 0, scale: 1 }
-              : { opacity: 0, y: 36, scale: 0.96 }
+              : { opacity: 0, y: 24, scale: 0.98 }
           }
-          transition={{ duration: 1.0, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.85, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h1 className="after-heading">
-            <span className="after-welcome">Welcome to</span>
-            <span className="after-brand">Panache S17</span>
-          </h1>
-          <p className="after-copy">
-            Struck by thunder. Forged in embers. Scroll down to explore the new era.
+          <img className="hp-logo" src={vguLogo} alt="PANACHE S17 logo" />
+
+          <p className="hp-eyebrow">
+            <i className="hp-dot" />VGU STUDENT COUNCIL PRESENTS · SEASON 17
           </p>
+
+          <p className="hp-tagline">
+            THREE REALMS. ONE CAMPUS. <span>ENDLESS ENERGY.</span>
+          </p>
+
+          <p className="hp-sub">
+            A celebration of culture, sports, technology and the people who make it unforgettable.
+          </p>
+
+          <div className="hp-actions">
+            <motion.a
+              className="hp-btn hp-gold hp-btn--hero"
+              href="#events"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Explore the festival ↘
+            </motion.a>
+            <motion.a
+              className="hp-btn hp-glass hp-btn--hero"
+              href="#about"
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              Discover Panache
+            </motion.a>
+          </div>
+
+          <p className="hp-meta">✦ VGU JAIPUR · ✦ 2027 · ✦ SEASON 17</p>
         </motion.div>
+
+        <a className="hp-scroll" href="#events" aria-label="Scroll to explore">
+          <span className="hp-scroll__mouse" />
+          <span className="hp-scroll__label">SCROLL</span>
+        </a>
       </div>
 
-      {/* Burning Top Cover: img15.jpeg */}
       {isOverlayVisible && (
         <div
           ref={coverRef}
@@ -300,7 +312,6 @@ export default function Hero({ onLaunched }) {
         </div>
       )}
 
-      {/* Centered Realistic Lightning, Flash, Bottom Impact & Smoke */}
       {isOverlayVisible && (
         <>
           <div ref={flashRef} className="thunder-flash" aria-hidden="true" />
@@ -351,7 +362,6 @@ export default function Hero({ onLaunched }) {
         </>
       )}
 
-      {/* CSS Flame Front + Three.js Particle Fire */}
       {isOverlayVisible && (
         <>
           <div ref={fireBandRef} className="burn-flame-front" aria-hidden="true" />
